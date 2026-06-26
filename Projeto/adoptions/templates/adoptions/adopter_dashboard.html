@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block title %}Minhas Solicitações de Adoção{% endblock %}
+
+{% block content %}
+<div class="row pt-4 pb-5">
+    <div class="col-lg-10 mx-auto">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold text-dark"><i class="bi bi-clock-history text-primary me-2"></i> Acompanhamento de Adoções</h2>
+        </div>
+
+        {% if not requests %}
+            <div class="alert alert-light border shadow-sm rounded-4 p-5 text-center">
+                <i class="bi bi-search text-muted" style="font-size: 4rem;"></i>
+                <h4 class="mt-3 text-dark fw-bold">Você ainda não solicitou nenhum pet.</h4>
+                <p class="text-muted">Explore nossa lista de animais disponíveis e encontre seu novo melhor amigo!</p>
+                <a href="{% url 'pets:list' %}" class="btn btn-primary rounded-pill mt-2 px-4 shadow-sm">Buscar Pets</a>
+            </div>
+        {% else %}
+        
+        <div class="row row-cols-1 g-4">
+            {% for req in requests %}
+            <div class="col">
+                <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden 
+                    {% if req.status == 'APPROVED' %}border-start border-5 border-success
+                    {% elif req.status == 'REJECTED' %}border-start border-5 border-danger
+                    {% else %}border-start border-5 border-warning{% endif %}">
+                    
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div class="d-flex align-items-center">
+                                {% if req.pet.photo %}
+                                    <img src="{{ req.pet.photo.url }}" class="rounded-circle me-3 shadow-sm border" style="width: 60px; height: 60px; object-fit: cover;">
+                                {% else %}
+                                    <div class="rounded-circle me-3 bg-secondary d-flex justify-content-center align-items-center text-white" style="width: 60px; height: 60px;"><i class="bi bi-camera"></i></div>
+                                {% endif %}
+                                <div>
+                                    <h5 class="fw-bold mb-0 text-dark">
+                                        <a href="{% url 'pets:detail' req.pet.id %}" class="text-decoration-none text-dark">{{ req.pet.name }}</a>
+                                    </h5>
+                                    <small class="text-muted d-block mt-1">
+                                        Responsável: {{ req.pet.owner.get_full_name|default:req.pet.owner.username }}
+                                        {% if req.pet.owner.phone %} | <i class="bi bi-telephone-fill"></i> {{ req.pet.owner.phone }}{% endif %}
+                                    </small>
+                                </div>
+                            </div>
+                            
+                            <div class="text-end">
+                                {% if req.status == 'PENDING' %}
+                                    <span class="badge bg-warning text-dark fs-6 rounded-pill px-3 shadow-sm"><i class="bi bi-hourglass-split me-1"></i> Aguardando Resposta</span>
+                                {% elif req.status == 'APPROVED' %}
+                                    <span class="badge bg-success fs-6 rounded-pill px-3 shadow-sm"><i class="bi bi-check-circle-fill me-1"></i> Aprovado! Parabéns!</span>
+                                {% elif req.status == 'REJECTED' %}
+                                    <span class="badge bg-danger fs-6 rounded-pill px-3 shadow-sm"><i class="bi bi-x-circle-fill me-1"></i> Não foi dessa vez</span>
+                                {% endif %}
+                                <div class="mt-1 small text-muted">Atualizado em: {{ req.updated_at|date:"d/m/Y" }}</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-light p-3 rounded-3 mt-3">
+                            <h6 class="fw-bold text-muted mb-2"><i class="bi bi-chat-quote text-primary me-1"></i>Sua Mensagem de Pedido:</h6>
+                            <p class="mb-0 text-dark fst-italic">"{{ req.adopter_message }}"</p>
+                        </div>
+                        
+                        {% if req.status != 'PENDING' %}
+                            <div class="mt-3 p-3 rounded-3 {% if req.status == 'APPROVED' %}bg-success bg-opacity-10{% else %}bg-danger bg-opacity-10{% endif %}">
+                                <h6 class="fw-bold {% if req.status == 'APPROVED' %}text-success{% else %}text-danger{% endif %} mb-2">
+                                    <i class="bi bi-reply-all-fill me-1"></i>Retorno do Doador / ONG:
+                                </h6>
+                                <p class="mb-0 text-dark">
+                                    {% if req.donor_justification %}
+                                        {{ req.donor_justification|linebreaksbr }}
+                                    {% else %}
+                                        <em>O responsável mudou o status do seu pedido, mas não deixou nenhuma mensagem adicional. Entre em contato por telefone.</em>
+                                    {% endif %}
+                                </p>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

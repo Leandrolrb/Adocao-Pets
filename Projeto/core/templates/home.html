@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}Pets Disponíveis para Adoção{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="row align-items-center py-5">
+    <div class="col-md-6 text-center text-md-start mb-4 mb-md-0">
+        <h1 class="display-4 fw-bold mb-3 text-dark">Encontre seu novo <span style="color: #ff6b6b;">melhor amigo</span></h1>
+        <p class="lead text-secondary mb-4">Adotar um animal de estimação é um ato de amor. Dê uma nova chance para um pet e ganhe um companheiro para toda a vida.</p>
+        <a href="{% url 'pets:list' %}" class="btn btn-primary btn-lg rounded-pill shadow-sm px-4 me-2">Ver Todos os Pets</a>
+        <a href="#" class="btn btn-outline-secondary btn-lg rounded-pill shadow-sm px-4">Como Funciona</a>
+    </div>
+    <div class="col-md-6 text-center">
+        <!-- Hero Image -->
+        <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=600&q=80" alt="Dog adopting" class="img-fluid rounded-4 shadow-lg w-100" style="max-height: 400px; object-fit: cover;">
+    </div>
+</div>
+
+<hr class="text-black-50 my-5">
+
+<!-- Área de Listagem dos Pets -->
+<h2 class="mb-4 d-flex justify-content-between align-items-center fw-bold">
+    Animais para Adoção Recentes
+    <small class="text-muted fs-6"><a href="{% url 'pets:list' %}" class="text-decoration-none">Ver mais &rarr;</a></small>
+</h2>
+
+<div class="row row-cols-1 row-cols-md-3 g-4 mb-5">
+    {% for pet in pets %}
+    <div class="col">
+        <div class="card h-100 pet-card border-0 rounded-4 shadow-sm">
+            {% if pet.photo %}
+            <img src="{{ pet.photo.url }}" class="card-img-top rounded-top-4" alt="{{ pet.name }}" style="height: 250px; object-fit: cover;">
+            {% else %}
+            <div class="bg-secondary rounded-top-4 text-white d-flex justify-content-center align-items-center" style="height: 250px;">Sem Foto</div>
+            {% endif %}
+            
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-baseline mb-2">
+                    <h5 class="card-title fw-bold mb-0 text-primary">{{ pet.name }}</h5>
+                    <span class="badge text-bg-info text-white rounded-pill px-3">{{ pet.get_species_display }}</span>
+                </div>
+                
+                <p class="card-text text-muted small mb-3">
+                    <i class="bi bi-geo-alt-fill text-danger me-1"></i> {{ pet.location|default:"Local não informado" }}
+                </p>
+                
+                <ul class="list-unstyled d-flex flex-wrap gap-2 text-muted mb-0" style="font-size: 0.85rem;">
+                    <li><i class="bi bi-tag-fill me-1"></i>{{ pet.breed|default:"SRD" }}</li>
+                    <li><i class="bi bi-rulers me-1"></i>{{ pet.get_size_display }}</li>
+                    <li><i class="bi bi-calendar-event me-1"></i>{{ pet.get_age_group_display }}</li>
+                </ul>
+                    </div>
+                    <div class="card-footer bg-transparent border-top-0 pt-0 mt-auto">
+                        <div class="d-grid gap-2">
+                          <a href="{% url 'pets:detail' pet.pk %}" class="btn btn-outline-primary rounded-pill">Ver Detalhes</a>
+                        </div>
+                    </div>
+                </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center py-5">
+        <h4 class="text-muted">Nenhum pet disponível para adoção no momento.</h4>
+        <p class="mb-0">Volte mais tarde ou seja o primeiro a cadastrar!</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

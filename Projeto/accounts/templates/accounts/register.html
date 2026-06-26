@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Criar uma Conta{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-5">
+    <div class="col-md-8 col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body p-5">
+                <h2 class="text-center fw-bold mb-4 text-dark">Junte-se à <span style="color: #ff6b6b;">Plataforma</span></h2>
+                <p class="text-center text-muted mb-4">Escolha seu perfil: Adotante (para encontrar um amigo) ou Doador/ONG (para disponibilizar pets).</p>
+                
+                <form method="post" class="needs-validation" novalidate>
+                    {% csrf_token %}
+                    
+                    <div class="row g-3">
+                        {% for field in form %}
+                            <div class="col-12 {% if field.name == 'first_name' or field.name == 'last_name' %}col-md-6{% endif %}">
+                                <label for="{{ field.id_for_label }}" class="form-label text-muted fw-bold">{{ field.label }}</label>
+                                {{ field }}
+                                {% if field.help_text %}
+                                    <div class="form-text small">{{ field.help_text }}</div>
+                                {% endif %}
+                                {% for error in field.errors %}
+                                    <div class="text-danger small mt-1 d-block">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="mt-5">
+                        <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill">Criar Minha Conta</button>
+                    </div>
+                </form>
+                
+                <div class="text-center mt-4">
+                    <span class="text-muted">Já tem uma conta?</span>
+                    <a href="{% url 'accounts:login' %}" class="text-decoration-none fw-bold">Faça login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+
+{% block title %}Busca e Filtro de Pets{% endblock %}
+
+{% block content %}
+<div class="row pt-4">
+    <!-- Filter Sidebar -->
+    <div class="col-md-3 mb-4">
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-header bg-white border-0 pt-4 pb-2">
+                <h5 class="mb-0 fw-bold"><i class="bi bi-funnel-fill me-2 text-primary"></i>Filtros</h5>
+            </div>
+            <div class="card-body">
+                <form method="get" id="filter-form">
+                    <div class="mb-3">
+                        {{ filter.form.species.label_tag }}
+                        {{ filter.form.species }}
+                    </div>
+                    <div class="mb-3">
+                        {{ filter.form.name.label_tag }}
+                        {{ filter.form.name }}
+                    </div>
+                    <div class="mb-3">
+                        {{ filter.form.breed.label_tag }}
+                        {{ filter.form.breed }}
+                    </div>
+                    <div class="mb-3">
+                        {{ filter.form.location.label_tag }}
+                        {{ filter.form.location }}
+                    </div>
+                    
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            {{ filter.form.size.label_tag }}
+                            {{ filter.form.size }}
+                        </div>
+                        <div class="col-6">
+                            {{ filter.form.age_group.label_tag }}
+                            {{ filter.form.age_group }}
+                        </div>
+                    </div>
+
+                    <div class="form-check mb-2">
+                        {{ filter.form.is_castrated }}
+                        <label class="form-check-label user-select-none" for="{{ filter.form.is_castrated.id_for_label }}">
+                            Apenas Castrados
+                        </label>
+                    </div>
+                    <div class="form-check mb-4">
+                        {{ filter.form.is_vaccinated }}
+                        <label class="form-check-label user-select-none" for="{{ filter.form.is_vaccinated.id_for_label }}">
+                            Apenas Vacinados
+                        </label>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary rounded-pill">Aplicar Filtros</button>
+                        <a href="{% url 'pets:list' %}" class="btn btn-light rounded-pill border">Limpar Tudo</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pet Cards Grid -->
+    <div class="col-md-9 pb-5">
+        <h2 class="fw-bold mb-4">Pets Disponíveis <span class="badge bg-secondary rounded-pill fs-6">{{ pets|length }}</span></h2>
+        
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            {% for pet in pets %}
+            <div class="col">
+                <div class="card h-100 pet-card border-0 rounded-4 shadow-sm">
+                    {% if pet.photo %}
+                    <img src="{{ pet.photo.url }}" class="card-img-top rounded-top-4" alt="{{ pet.name }}" style="height: 200px; object-fit: cover;">
+                    {% else %}
+                    <div class="bg-secondary rounded-top-4 text-white d-flex justify-content-center align-items-center" style="height: 200px;">Sem Foto</div>
+                    {% endif %}
+                    
+                    <div class="card-body pb-2">
+                        <div class="d-flex justify-content-between align-items-baseline mb-2">
+                            <h5 class="card-title fw-bold mb-0 text-primary">{{ pet.name|truncatechars:15 }}</h5>
+                            <span class="badge text-bg-info text-white rounded-pill">{{ pet.get_species_display }}</span>
+                        </div>
+                        
+                        <p class="card-text text-muted small mb-3 text-truncate">
+                            <i class="bi bi-geo-alt-fill text-danger me-1"></i> {{ pet.location|default:"Não informado" }}
+                        </p>
+                        
+                        <div class="d-flex flex-wrap gap-1 text-muted small mb-2">
+                            <span class="bg-light px-2 py-1 rounded"><i class="bi bi-tag-fill me-1"></i>{{ pet.breed|default:"SRD"|truncatechars:12 }}</span>
+                            <span class="bg-light px-2 py-1 rounded"><i class="bi bi-calendar-event me-1"></i>{{ pet.get_age_group_display }}</span>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent border-top-0 pt-0 mt-auto">
+                        <div class="d-grid">
+                            <!-- Temporary hardcoded link, to be fixed after detail URL setup -->
+                            <a href="{% url 'pets:detail' pet.pk %}" class="btn btn-outline-primary rounded-pill btn-sm">Ver Perfil Completo</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5 w-100">
+                <div class="mb-3">
+                    <i class="bi bi-search text-muted" style="font-size: 3rem;"></i>
+                </div>
+                <h4 class="text-muted">Nenhum pet encontrado.</h4>
+                <p>Tente ajustar os filtros ou limpar a pesquisa para ver mais resultados.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+
+{% block title %}Cadastrar Novo Pet{% endblock %}
+
+{% block content %}
+<div class="row pt-4 pb-5 justify-content-center">
+    <div class="col-lg-8">
+        
+        <div class="card shadow-lg border-0 rounded-4">
+            <div class="card-header bg-white border-0 pt-4 px-4 pb-0">
+                <div class="d-flex align-items-center">
+                    <div class="bg-primary text-white rounded-circle d-flex justify-content-center align-items-center me-3" style="width: 50px; height: 50px;">
+                        <i class="bi bi-plus-lg fs-4"></i>
+                    </div>
+                    <div>
+                        <h2 class="fw-bold mb-0 text-dark">Cadastrar Pet Direcionado a Adoção</h2>
+                        <p class="text-muted mb-0">Disponibilize um animal para encontrar um novo lar.</p>
+                    </div>
+                </div>
+                <hr class="mt-4 mb-2">
+            </div>
+            
+            <div class="card-body p-4">
+                <form method="post" enctype="multipart/form-data" class="needs-validation">
+                    {% csrf_token %}
+                    
+                    <h5 class="fw-bold text-primary mb-3"><i class="bi bi-info-circle me-2"></i>Informações Básicas</h5>
+                    
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label for="{{ form.name.id_for_label }}" class="form-label fw-bold text-muted">{{ form.name.label }}</label>
+                            {{ form.name }}
+                            {{ form.name.errors }}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="{{ form.species.id_for_label }}" class="form-label fw-bold text-muted">{{ form.species.label }}</label>
+                            {{ form.species }}
+                            {{ form.species.errors }}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="{{ form.breed.id_for_label }}" class="form-label fw-bold text-muted">{{ form.breed.label }}</label>
+                            {{ form.breed }}
+                            {% if form.breed.help_text %}<div class="form-text small">{{ form.breed.help_text }}</div>{% endif %}
+                            {{ form.breed.errors }}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="{{ form.location.id_for_label }}" class="form-label fw-bold text-muted">{{ form.location.label }}</label>
+                            {{ form.location }}
+                            {{ form.location.errors }}
+                        </div>
+                    </div>
+                    
+                    <h5 class="fw-bold text-primary mb-3 mt-4"><i class="bi bi-sliders me-2"></i>Características Físicas</h5>
+                    
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <label for="{{ form.size.id_for_label }}" class="form-label fw-bold text-muted">{{ form.size.label }}</label>
+                            {{ form.size }}
+                            {{ form.size.errors }}
+                        </div>
+                        <div class="col-md-4">
+                            <label for="{{ form.age_group.id_for_label }}" class="form-label fw-bold text-muted">{{ form.age_group.label }}</label>
+                            {{ form.age_group }}
+                            {{ form.age_group.errors }}
+                        </div>
+                        <div class="col-md-4">
+                            <label for="{{ form.age_exact.id_for_label }}" class="form-label fw-bold text-muted">{{ form.age_exact.label }} <small class="fw-normal">(Opcional)</small></label>
+                            {{ form.age_exact }}
+                            {{ form.age_exact.errors }}
+                        </div>
+                        
+                        <div class="col-12 mt-3">
+                            <div class="d-flex gap-4">
+                                <div class="form-check form-switch fs-5">
+                                    {{ form.is_castrated }}
+                                    <label class="form-check-label text-muted" for="{{ form.is_castrated.id_for_label }}">Pet é Castrado?</label>
+                                </div>
+                                <div class="form-check form-switch fs-5">
+                                    {{ form.is_vaccinated }}
+                                    <label class="form-check-label text-muted" for="{{ form.is_vaccinated.id_for_label }}">Pet é Vacinado?</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h5 class="fw-bold text-primary mb-3 mt-4"><i class="bi bi-chat-text me-2"></i>Comportamento e Cuidados</h5>
+                    <div class="row g-3 mb-4">
+                        <div class="col-12">
+                            <label for="{{ form.behavior.id_for_label }}" class="form-label fw-bold text-muted">{{ form.behavior.label }}</label>
+                            {{ form.behavior }}
+                            {% if form.behavior.help_text %}<div class="form-text small">{{ form.behavior.help_text }}</div>{% endif %}
+                            {{ form.behavior.errors }}
+                        </div>
+                        <div class="col-12">
+                            <label for="{{ form.special_needs.id_for_label }}" class="form-label fw-bold text-muted align-items-center">
+                                {{ form.special_needs.label }}
+                                <span class="badge bg-secondary ms-2 fw-normal">Opcional</span>
+                            </label>
+                            {{ form.special_needs }}
+                            {% if form.special_needs.help_text %}<div class="form-text small">{{ form.special_needs.help_text }}</div>{% endif %}
+                            {{ form.special_needs.errors }}
+                        </div>
+                    </div>
+                    
+                    <h5 class="fw-bold text-primary mb-3 mt-4"><i class="bi bi-camera me-2"></i>Foto de Perfil do Pet</h5>
+                    <div class="row g-3 mb-5">
+                        <div class="col-12">
+                            {{ form.photo }}
+                            <div class="form-text mt-2"><i class="bi bi-lightbulb text-warning me-1"></i>Uma boa foto aumenta em grandes proporções a chance de adoção rápida.</div>
+                            {{ form.photo.errors }}
+                        </div>
+                    </div>
+                    
+                    <hr class="text-black-50 my-4">
+                    
+                    <div class="d-grid gap-3 d-md-flex justify-content-md-end">
+                        <a href="{% url 'pets:list' %}" class="btn btn-outline-secondary rounded-pill px-4 fw-bold">Cancelar</a>
+                        <button type="submit" class="btn btn-primary btn-lg rounded-pill px-5 fw-bold shadow-sm">
+                            <i class="bi bi-check-lg me-2"></i> Cadastrar Pet e Enviar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Estilos extras para melhorar os inputs de texto */
+    .form-control:focus, .form-select:focus { 
+        border-color: #ff6b6b; 
+        box-shadow: 0 0 0 0.25rem rgba(255, 107, 107, 0.25); 
+    }
+</style>
+{% endblock %}
